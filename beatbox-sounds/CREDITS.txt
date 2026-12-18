@@ -1,0 +1,3 @@
+Beatbox Samples by Jeroen Janssens, github.com/jeroenjanssens/beatbox-samples
+License: Creative Commons Attribution 4.0, creativecommons.org/licenses/by/4.0
+Changes: trimmed, mixed to mono, converted to 44.1 kHz. Two of the 52 sounds were left out.

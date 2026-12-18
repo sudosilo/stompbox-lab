@@ -135,6 +135,8 @@ window.createLoop=function(o){
   }
   const KIT0={kick:150,kickEnd:45,kickDecay:.3,snare:1400,snareBody:200,hat:7500,clap:1500};
   function drum(ctx,dest,name,at,vel){
+    /* GREEN PHONE EDIT: the beatbox pedal may play this drum instead. */
+    if(o.mouth&&o.mouth(name,at,vel))return;
     const v=vel/100,k=(o.voice&&o.voice().kit)||KIT0;
     if(name==="bd")hit(ctx,dest,at,k.kick,k.kickEnd,.11,.95*v,k.kickDecay);
     else if(name==="sd"){hiss(ctx,dest,at,"highpass",k.snare,.7,.5*v,.17);hit(ctx,dest,at,k.snareBody,k.snareBody*.8,.05,.35*v,.09,"triangle")}

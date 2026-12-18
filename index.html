@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>try{if(localStorage.getItem("stompbox-lab-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<title>Stompbox Lab v4</title>
+<title>Stompbox Lab v5</title>
 <style>
 /* Layout: a pedalboard on a stage. Header rack strip, grid of stompboxes, keyboard pinned to the bottom edge. Light and dark themes, chosen with the Theme switch. */
 :root{
@@ -119,7 +119,7 @@ button:focus-visible,.knob:focus-visible,input:focus-visible{outline:2px solid v
 <div class="app">
   <header class="wrap">
     <div class="toprow">
-      <h1>Stompbox Lab<small>V4</small></h1>
+      <h1>Stompbox Lab<small>V5</small></h1>
       <div class="scope"><canvas id="scope"></canvas></div>
     </div>
     <div class="rack">
@@ -438,6 +438,8 @@ function keep(key,value){try{if(value===undefined)return localStorage.getItem(ke
 let lastPos="";
 const loop=createLoop({
   clock:clock,ctx:()=>ctx,chain:()=>chainIn,bus:()=>loopBus,patches:PATCH,patch:()=>patch,voice:()=>voice,
+  /* GREEN PHONE EDIT: the beatbox pedal takes the drum part while it is on. */
+  mouth:(name,at,vel)=>!!window.StompboxBeatbox&&window.StompboxBeatbox.drum(name,at,vel),
   onPos:(bar,beat)=>{const text="bar "+(bar+1)+"."+(beat+1);if(text!==lastPos){lastPos=text;posEl.textContent=text}},
 });
 /* The tempo and groove on screen are the ones the room is heading to, so a queued change shows at once. */
@@ -621,6 +623,7 @@ function drawScope(){
   g2.stroke();requestAnimationFrame(drawScope);
 }
 </script>
+<script src="stompbox-lab-v5-beatbox.js"></script>
   <!-- =====================================================================
        MOHAVE TECHNOLOGY GROUP // CREATOR SEAL
        Drop this ONE block into any HTML page, anywhere before </body>.
