@@ -1,4 +1,4 @@
-2026-12-18, v2026.12.18. Added a beatbox pedal with 50 recorded mouth sounds, six beats, and a switch that makes the loop drums play as mouth sounds. Added the beatbox pedal as a page of its own at beatbox.html, with fuzz, echo and room knobs.
+2026-12-18, v2026.12.18. Added a beatbox pedal with 50 recorded mouth sounds, six beats, and a switch that makes the loop drums play as mouth sounds.
 
 2026-11-09, v2026.11.09. Added a train window scene where Stompbox notes and pedals become passing scenery.
 
